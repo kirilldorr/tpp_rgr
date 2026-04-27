@@ -23,8 +23,5 @@ CREATE TABLE users (
     role VARCHAR(20) NOT NULL
 );
 
--- Passwords are base-64 encoded.
--- user -> dXNlcg==
--- admin -> YWRtaW4=
 INSERT INTO users (username, password, role) VALUES ('user', 'dXNlcg==', 'ROLE_USER');
 INSERT INTO users (username, password, role) VALUES ('admin', 'YWRtaW4=', 'ROLE_ADMIN');

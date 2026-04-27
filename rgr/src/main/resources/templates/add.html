@@ -14,10 +14,10 @@
         <div class="flex-row">
             <a href="/" class="logo">Система Геоданих</a>
             <a th:href="@{/data}">Дані</a>
-            <a th:href="@{/add}">Додати записи</a>
+            <a th:href="@{/add}" sec:authorize="hasRole('ADMIN')">Додати записи</a>
         </div>
         <div style="display: flex; align-items: center; gap: 1rem;">
-            <span style="font-weight: 600; color: var(--text-main);" sec:authentication="name">kirill</span>
+            <span style="font-weight: 600; color: var(--text-main);" sec:authentication="name">Ім'я користувача</span>
 
             <form th:action="@{/logout}" method="post" style="margin: 0; display: flex;">
                 <button type="submit" class="logout-btn">Вийти</button>
@@ -25,7 +25,7 @@
         </div>
     </nav>
 
-    <div class="container">
+    <div class="container" sec:authorize="hasRole('ADMIN')">
         <div class="bento-grid">
 
             <div class="bento-card span-12 text-center" style="padding: 2rem;">
@@ -96,6 +96,12 @@
             </div>
 
         </div>
+    </div>
+
+    <div class="container text-center" sec:authorize="hasRole('USER')" style="margin-top: 5rem;">
+        <h2>Доступ заборонено</h2>
+        <p>У вас немає прав для додавання нових записів. Зверніться до адміністратора.</p>
+        <a th:href="@{/data}" class="btn">Повернутися до даних</a>
     </div>
 </body>
 

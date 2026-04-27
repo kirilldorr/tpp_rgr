@@ -14,7 +14,7 @@
         <div class="flex-row">
             <a href="/" class="logo">Система Геоданих</a>
             <a th:href="@{/data}">Дані</a>
-            <a th:href="@{/add}">Додати записи</a>
+            <a th:href="@{/add}" sec:authorize="hasRole('ADMIN')">Додати записи</a>
         </div>
         <div style="display: flex; align-items: center; gap: 1rem;">
             <span style="font-weight: 600; color: var(--text-main);" sec:authentication="name">kirill</span>
