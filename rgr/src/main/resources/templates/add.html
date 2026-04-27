@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Додати Дані - Система Геоданих</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="flex-row">
+            <a href="/" class="logo">Система Геоданих</a>
+            <a th:href="@{/data}">Дані</a>
+            <a th:href="@{/add}">Додати записи</a>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <span style="font-weight: 600; color: var(--text-main);" sec:authentication="name">kirill</span>
+
+            <form th:action="@{/logout}" method="post" style="margin: 0; display: flex;">
+                <button type="submit" class="logout-btn">Вийти</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="bento-grid">
+
+            <div class="bento-card span-12 text-center" style="padding: 2rem;">
+                <h1 style="margin-bottom: 0.5rem; font-size: 2rem;">Управління Даними</h1>
+                <p style="color: var(--text-muted); margin: 0;">На цій сторінці ви можете додавати нові записи до бази
+                    даних.</p>
+            </div>
+
+            <div class="bento-card span-4">
+                <h2>Додати Регіон</h2>
+                <form th:action="@{/add/region}" method="post"
+                    style="display: flex; flex-direction: column; height: 100%;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Назва регіону</label>
+                        <input type="text" name="name" placeholder="Введіть назву..." required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Зберегти</button>
+                </form>
+            </div>
+
+            <div class="bento-card span-8">
+                <h2>Додати Область</h2>
+                <form th:action="@{/add/oblast}" method="post"
+                    style="display: flex; flex-direction: column; height: 100%;">
+                    <div class="bento-grid" style="gap: 1rem; flex: 1;">
+                        <div class="span-6 form-group">
+                            <label>Назва області</label>
+                            <input type="text" name="name" placeholder="Введіть назву..." required>
+                        </div>
+                        <div class="span-6 form-group">
+                            <label>Базовий Регіон</label>
+                            <select name="regionId" required>
+                                <option value="" disabled selected>Виберіть регіон</option>
+                                <option th:each="r : ${regions}" th:value="${r.id}" th:text="${r.name}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <button type="submit" class="btn">Зберегти Область</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="bento-card span-12">
+                <h2>Додати Населений Пункт</h2>
+                <form th:action="@{/add/settlement}" method="post">
+                    <div class="bento-grid" style="gap: 1rem;">
+                        <div class="span-4 form-group">
+                            <label>Назва пункту</label>
+                            <input type="text" name="name" placeholder="Введіть назву..." required>
+                        </div>
+                        <div class="span-4 form-group">
+                            <label>Кількість населення</label>
+                            <input type="number" name="population" placeholder="Напр. 1000" required min="0">
+                        </div>
+                        <div class="span-4 form-group">
+                            <label>Область</label>
+                            <select name="oblastId" required>
+                                <option value="" disabled selected>Виберіть область</option>
+                                <option th:each="o : ${oblasts}" th:value="${o.id}" th:text="${o.name}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="text-align: right; margin-top: 1rem;">
+                        <button type="submit" class="btn">Додати Населений Пункт</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

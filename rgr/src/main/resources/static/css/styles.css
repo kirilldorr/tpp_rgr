@@ -1,0 +1,377 @@
+:root {
+  --primary: #4F6734;
+  --primary-hover: #5E7A3E;
+  /* Трохи світліший оливковий при наведенні */
+
+  --bg-color: #0B161E;
+  --glass-bg: rgba(81, 98, 92, 0.25);
+  /* #51625C з прозорістю */
+  --glass-border: rgba(166, 185, 190, 0.2);
+  /* #A6B9BE з прозорістю */
+
+  --text-main: #D8D2C6;
+  --text-muted: #A6B9BE;
+
+  /* Адаптовані кольори для помилок/успіху, щоб пасували до палітри */
+  --danger: #C05A50;
+  --danger-hover: #A54940;
+  --success: #4F6734;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, var(--bg-color) 0%, #15242e 100%);
+  color: var(--text-main);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Навігація --- */
+.navbar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.25rem;
+  transition: color 0.2s;
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+.navbar .logout-btn {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  /* Трохи більше заокруглення */
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.navbar .logout-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Контейнер --- */
+.container {
+  max-width: 1400px;
+  /* Ширший контейнер для Bento Grid */
+  margin: 2rem auto;
+  padding: 0 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- BENTO GRID SYSTEM --- */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Базова картка Bento */
+.bento-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  /* Типове велике заокруглення для Bento */
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Щоб таблиці не вилазили за заокруглені кути */
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Утиліти для розміру карток (Spans) */
+.span-12 {
+  grid-column: span 12;
+}
+
+/* На всю ширину */
+.span-8 {
+  grid-column: span 8;
+}
+
+/* 2/3 ширини (для основних таблиць) */
+.span-6 {
+  grid-column: span 6;
+}
+
+/* 1/2 ширини */
+.span-4 {
+  grid-column: span 4;
+}
+
+/* 1/3 ширини (для форм, статистики) */
+.span-3 {
+  grid-column: span 3;
+}
+
+/* 1/4 ширини */
+
+/* Адаптивність (Responsive) */
+@media (max-width: 1024px) {
+
+  .span-4,
+  .span-3 {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .span-8,
+  .span-6,
+  .span-4,
+  .span-3 {
+    grid-column: span 12;
+  }
+
+  .bento-grid {
+    gap: 1rem;
+  }
+
+  .bento-card {
+    border-radius: 16px;
+    padding: 1.25rem;
+  }
+}
+
+/* --- Типографіка --- */
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(to right, #D8D2C6, #A6B9BE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Таблиці всередині Bento --- */
+.table-container {
+  overflow-x: auto;
+  margin: 0 -1.5rem;
+  /* Компенсація padding картки для ліній на всю ширину */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.1);
+  /* Легке виділення шапки таблиці */
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* --- Форми та кнопки --- */
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger-hover);
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* Базові стилі для всіх полів вводу */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-main);
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+/* Специфічні стилі тільки для випадаючих списків (щоб прибрати системний дизайн) */
+.form-group select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+  /* Місце для кастомної стрілочки */
+  /* Кастомна SVG-стрілочка кольору var(--text-muted) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23A6B9BE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+/* Стилі при кліку/фокусі */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 3px rgba(79, 103, 52, 0.2);
+  /* Підсвічування кольором primary */
+}
+
+/* Стилі для самих опцій всередині списку (браузери обмежують їхню стилізацію, тому задаємо темний фон для читабельності) */
+.form-group select option {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  padding: 0.5rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.login-container {
+  max-width: 400px;
+  margin: 0 auto !important;
+  justify-content: center;
+}
+
+/* Відновлюємо клас для горизонтального вирівнювання з відступами */
+.flex-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  /* Відстань між кнопками */
+}
+
+/* Робимо посилання в навігації клікабельними "плашками" */
+.navbar a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  /* Збільшуємо зону кліку */
+  border-radius: 8px;
+  /* Заокруглені кути */
+  transition: all 0.2s ease;
+}
+
+/* Підсвічування фону при наведенні миші */
+.navbar a:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Окремий стиль для логотипу ("Система Геоданих") */
+.navbar a.logo {
+  color: var(--text-main);
+  font-size: 1.25rem;
+  padding: 0;
+  margin-right: 1rem;
+  background: transparent;
+}
+
+.navbar a.logo:hover {
+  color: var(--primary);
+  /* Логотип при наведенні просто змінює колір, без фону */
+}

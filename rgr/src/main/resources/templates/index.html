@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна 3 - РГР</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/">Система Геоданих</a>
+        <div>
+            <a th:href="@{/login}" class="btn"
+                style="background: rgba(255,255,255,0.1); color: var(--text-main); border: 1px solid var(--glass-border);">Вхід
+                у систему</a>
+        </div>
+    </nav>
+    <div class="container" style="justify-content: center;">
+        <div class="bento-grid">
+            <div class="bento-card span-12 text-center"
+                style="padding: 4rem 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <h1 style="font-size: 3.5rem;">Ласкаво просимо</h1>
+                <p
+                    style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; max-width: 600px; margin: 0 0 2.5rem 0;">
+                    РГР із дисциплни технології прикладного програмування студента гр. КІ-231 Доропія Кирила Сергійовича
+                </p>
+                <a th:href="@{/data}" class="btn" style="font-size: 1.1rem; padding: 1rem 2rem;">Переглянути Дані</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

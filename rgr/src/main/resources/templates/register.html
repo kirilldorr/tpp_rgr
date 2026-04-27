@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація - Система Геоданих</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="/">Система Геоданих</a>
+    </nav>
+    <div class="container login-container">
+        <div class="bento-card">
+            <h2 class="text-center" style="margin-bottom: 2rem;">Створити акаунт</h2>
+
+            <div th:if="${error}"
+                style="color: var(--danger); background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); padding: 0.75rem; border-radius: 8px; margin-bottom: 1.5rem; text-align: center;"
+                th:text="${error}">
+                Помилка реєстрації.
+            </div>
+
+            <form th:action="@{/register}" method="post">
+                <div class="form-group">
+                    <label for="username">Ім'я користувача</label>
+                    <input type="text" id="username" name="username" placeholder="Придумайте логін..." required
+                        autofocus minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" placeholder="Мінімум 4 символи..." required
+                        minlength="4">
+                </div>
+                <button type="submit" class="btn"
+                    style="width: 100%; margin-top: 1rem; margin-bottom: 1.5rem;">Зареєструватися</button>
+                <div class="text-center">
+                    <a th:href="@{/login}"
+                        style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s;">Вже
+                        маєте акаунт? <span style="color: var(--primary);">Увійдіть</span></a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
